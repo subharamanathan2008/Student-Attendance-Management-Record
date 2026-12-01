@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">SA</div>
+        <div>
+            <p class="eyebrow">ATTENDANCE MANAGEMENT</p>
+            <h1>Student Attendance Dashboard</h1>
+        </div>
+        <span class="today-date" id="todayDate"></span>
+    </header>
+
+    <main class="page-content">
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">CLASS OVERVIEW</p>
+                <h2>Attendance at a glance</h2>
+                <p class="muted">Register students and keep today's attendance up to date.</p>
+            </div>
+        </section>
+
+        <section class="summary-grid" aria-label="Attendance summary">
+            <article class="summary-card">
+                <span class="summary-icon students-icon" aria-hidden="true">01</span>
+                <div><p>Total students</p><strong id="totalCount">0</strong></div>
+            </article>
+            <article class="summary-card">
+                <span class="summary-icon present-icon" aria-hidden="true">✓</span>
+                <div><p>Present today</p><strong id="presentCount">0</strong></div>
+            </article>
+            <article class="summary-card">
+                <span class="summary-icon absent-icon" aria-hidden="true">–</span>
+                <div><p>Absent today</p><strong id="absentCount">0</strong></div>
+            </article>
+            <article class="summary-card">
+                <span class="summary-icon rate-icon" aria-hidden="true">%</span>
+                <div><p>Attendance rate</p><strong id="attendanceRate">0%</strong></div>
+            </article>
+        </section>
+
+        <div class="content-grid">
+            <section class="panel registration-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">NEW RECORD</p>
+                        <h2>Register attendance</h2>
+                    </div>
+                    <span class="heading-symbol" aria-hidden="true">＋</span>
+                </div>
+                <form id="attendanceForm">
+                    <label for="studentName">Student name</label>
+                    <input type="text" id="studentName" name="studentName" placeholder="e.g. Alex Morgan" required>
+
+                    <label for="registerNumber">Register number</label>
+                    <input type="text" id="registerNumber" name="registerNumber" placeholder="e.g. STU-1042" required>
+
+                    <fieldset>
+                        <legend>Attendance status</legend>
+                        <div class="status-options">
+                            <label class="status-option present-option">
+                                <input type="radio" name="attendance" value="Present" checked>
+                                <span>Present</span>
+                            </label>
+                            <label class="status-option absent-option">
+                                <input type="radio" name="attendance" value="Absent">
+                                <span>Absent</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <button class="primary-button" type="submit">Add attendance record <span aria-hidden="true">→</span></button>
+                    <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="panel report-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">DAILY REPORT</p>
+                        <h2>Attendance report</h2>
+                    </div>
+                    <span class="report-symbol" aria-hidden="true">↗</span>
+                </div>
+                <p class="muted report-intro">A quick summary of the class attendance recorded for today.</p>
+                <div class="report-rate">
+                    <div>
+                        <span class="report-label">Overall attendance</span>
+                        <strong id="reportRate">0%</strong>
+                    </div>
+                    <div class="progress-track" role="progressbar" aria-label="Overall attendance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="attendanceProgress">
+                        <span id="progressBar"></span>
+                    </div>
+                </div>
+                <div class="report-details">
+                    <p><span class="legend-dot present-dot"></span>Students present <strong id="reportPresent">0</strong></p>
+                    <p><span class="legend-dot absent-dot"></span>Students absent <strong id="reportAbsent">0</strong></p>
+                    <p><span class="legend-dot total-dot"></span>Students recorded <strong id="reportTotal">0</strong></p>
+                </div>
+                <p class="report-note">Attendance rate is calculated from the students recorded above.</p>
+            </section>
+        </div>
+
+        <section class="panel records-panel">
+            <div class="records-heading">
+                <div>
+                    <p class="eyebrow">CLASS REGISTER</p>
+                    <h2>Student attendance records</h2>
+                </div>
+                <span class="record-count" id="recordCount">0 records</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Student name</th>
+                            <th scope="col">Register number</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsTable">
+                        <tr class="empty-row">
+                            <td colspan="4">No attendance records yet. Add a student using the form above.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <footer>Student Attendance Management System</footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
